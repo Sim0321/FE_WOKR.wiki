@@ -23,6 +23,7 @@
 - [[value warning]]
 - [[To-Do navi]]
 - [[Tutorial]]
+- [[CloudFront]]
 
 ## 기능
 - [[주간달력]]
