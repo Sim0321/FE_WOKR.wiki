@@ -5,7 +5,31 @@
 ---
 ![image](https://user-images.githubusercontent.com/105590167/227927482-8345fd39-a629-49da-beed-4de882c930ad.png) <br/>
 - 코드를 보면 현재 유효성 검사, 에러메시지를 상태관리를 하고 있는데 이는 너무 복잡하고 코드의 추적이 어렵다고 판단했다. <br/>
-![image](https://user-images.githubusercontent.com/105590167/228931725-bea5a038-fc93-463e-9601-3db4212eb08b.png) <br/>
+```js
+const email = userInfo.email;
+  const regemail =
+    /^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i;
+  const pw = userInfo.password;
+  let regpw =
+    /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,12}$/;
+  const regname = userInfo.name.length >= 2 && userInfo.name.length < 6;
+
+  // 유효성 검사
+  const [emailValidation, setemailValidation] = useState(false);
+  const [passwordValildation, setPasswordValidation] = useState(false);
+  const [pwCheckValidation, setPwCheckValidation] = useState(false);
+  const [nameValidation, setNameValidation] = useState(false);
+  const [teamValidation, setTeamValidation] = useState(false);
+  const [teamPosiValidation, setTeamPosiValidation] = useState(false);
+
+  // 에러메시지
+  const [emailMessage, setEmailMessage] = useState('');
+  const [pwMessage, setPwMessage] = useState('');
+  const [pwCheckMessage, setPwCheckMessage] = useState('');
+  const [nameMessage, setNameMessage] = useState('');
+  const [teamMessage, setTeamMessage] = useState('');
+  const [teamPosiMessage, setTeamPosiMessage] = useState('');
+```
 - 해서 유효성 검사하는 로직을 수정했다. errors를 useState로(객체) 상태관리를 했고. 각 input의 error message를 key, value 형식으로 지정해놓았다. <br/>
 ```js
 const [errors, setErrors] = useState({});
