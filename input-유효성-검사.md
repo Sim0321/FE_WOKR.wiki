@@ -3,7 +3,9 @@
 - 이러한 UX는 사용자에게 제촉을 하는 것 처럼 보인다고 한다, 어떠한 서비스에도 들어가자마자 에러메시지가 뜨는 경우는 없다고 판단해 버튼을 누르면 에러메세지가 뜨게 수정하기로 했다. <br/>
 ![image](https://user-images.githubusercontent.com/105590167/227927344-061581e0-4d57-48e1-8abf-a294a77690f8.png) <br/>
 ---
-![image](https://user-images.githubusercontent.com/105590167/227927482-8345fd39-a629-49da-beed-4de882c930ad.png) <br/>
+### 결과물
+![WOKR-Chrome-2023-04-17-07-36-58](https://user-images.githubusercontent.com/105590167/232346843-4a668609-69a4-4480-ab93-46c93bc5c291.gif)
+---
 - 코드를 보면 현재 유효성 검사, 에러메시지를 상태관리를 하고 있는데 이는 너무 복잡하고 코드의 추적이 어렵다고 판단했다. <br/>
 ```js
 const email = userInfo.email;
