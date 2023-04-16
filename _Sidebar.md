@@ -21,6 +21,7 @@
 ## 트러블슈팅
 - [[input 유효성 검사]]
 - [[value warning]]
+- [[To-Do navi]]
 
 ## 기능
 - [[주간달력]]
