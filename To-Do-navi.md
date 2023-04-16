@@ -83,4 +83,9 @@ const TodoNavi = ({ todayFormat, getAllTodo }) => {
     });
   };
 ```
-react-query를 이용해 부모 컴포넌트로부터 props로 값을 받아오고, 주간 달력을 만드는 과정에서 날짜들이 데이터에 포함이 되어있는지 없는지를 판단해야하는 상황이다.
+react-query를 이용해 부모 컴포넌트로부터 props로 값을 받아오고, 주간 달력을 만드는 과정에서 7개의 날짜들이 데이터에 포함이 되어있는지 없는지를 판단해야하는 상황이였다. 하지만 react-qeury가 비동기적으로 데이터를 가져오기 때문에 includes라는 key의 value가 undefined로 출력이 된다. 이 이슈를 해결하기 위해서 react-query의 isLoading옵션을 이용하기로 결정.
+하지만 이 또한 또 다른 이슈가 생겼는데..
+https://user-images.githubusercontent.com/105590167/232320593-2b100de1-7713-495f-a947-b369fce2c09a.mp4
+이렇게 데이터가 적을 경우엔 깜빡이는 것 같은 현상이 생김
+
+
