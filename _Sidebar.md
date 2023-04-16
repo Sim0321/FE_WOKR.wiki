@@ -22,6 +22,7 @@
 - [[input 유효성 검사]]
 - [[value warning]]
 - [[To-Do navi]]
+- [[Tutorial]]
 
 ## 기능
 - [[주간달력]]
