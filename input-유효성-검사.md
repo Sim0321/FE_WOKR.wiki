@@ -7,7 +7,44 @@
 - 코드를 보면 현재 유효성 검사, 에러메시지를 상태관리를 하고 있는데 이는 너무 복잡하고 코드의 추적이 어렵다고 판단했다. <br/>
 ![image](https://user-images.githubusercontent.com/105590167/228931725-bea5a038-fc93-463e-9601-3db4212eb08b.png) <br/>
 - 해서 유효성 검사하는 로직을 수정했다. errors를 useState로(객체) 상태관리를 했고. 각 input의 error message를 key, value 형식으로 지정해놓았다. <br/>
-![image](https://user-images.githubusercontent.com/105590167/228972521-1bf742fe-7310-4562-979f-492659a12965.png) <br/>
+```js
+const [errors, setErrors] = useState({});
+  // 유효성 검사
+  const validate = () => {
+    let errors = {};
+    const regemail =
+      /^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i;
+    let regpw =
+      /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,12}$/;
+    const regname = userInfo.name.length >= 2 && userInfo.name.length < 6;
+    if (!userInfo.email.trim()) {
+      errors.email = '이메일을 입력해주세요.';
+    } else if (!regemail.test(userInfo.email)) {
+      errors.email = '이메일 형식이 올바르지 않습니다.';
+    }
+    if (!userInfo.password.trim()) {
+      errors.password = '비밀번호를 입력해주세요.';
+    } else if (!regpw.test(userInfo.password)) {
+      errors.password =
+        '비밀번호를 8자리 이상 12자리 이하, 숫자/대문자 또는 소문자/특수문자를 포함하여 입력해주세요.';
+    }
+    if (userInfo.password !== userInfo.confirmpassword) {
+      errors.confirmpassword = '비밀번호가 일치하지 않습니다.';
+    }
+    if (!userInfo.name.trim()) {
+      errors.name = '이름을 입력해주세요.';
+    } else if (!regname) {
+      errors.name = '이름은 2글자 이상, 6글자 미만으로 입력해주세요. ';
+    }
+    if (!userInfo.team.trim()) {
+      errors.team = '팀명을 입력해주세요.';
+    }
+    if (!userInfo.teamposition.trim()) {
+      errors.teamposition = '직급을 선택해주세요.';
+    }
+    return errors;
+  };
+```
 - input의 값들을 다 입력하고 나면 errors의 길이를 확인하여 성공여부를 나누었다.
 ```js
 const handleSubmit = e => {
