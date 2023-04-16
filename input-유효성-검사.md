@@ -12,7 +12,18 @@
 ![image](https://user-images.githubusercontent.com/105590167/228973315-c00307c1-7e4b-4585-9946-f930fe395f05.png) <br/>
 - 또한 기존에는 label이 아닌 div를 사용해 소제목을 눌러도 아무 반응이 없었지만 현재는 소제목(이메일, 비밀번호, 이름 등...)을 누르면 input창이 focus가 되게 만들었고
 - 사용자가 input에 값을 입력하고 잘못해 새로고침을 눌렀을 때 값을 다시 입력해야하는 부분을 고려해 localStorage에 담아 기억할 수 있도록 했다.
-![image](https://user-images.githubusercontent.com/105590167/228973468-23db75d8-d005-404e-8577-7b03ae8453e1.png)
+```js
+useEffect(() => {
+    const savedFormData = JSON.parse(localStorage.getItem('userInfo'));
+    if (savedFormData) {
+      setUserInfo(savedFormData);
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('userInfo', JSON.stringify(userInfo));
+  }, [userInfo]);
+```
 - 하지만 이렇게 하니 회원가입을 한 이후에 다시 회원가입 페이지로 넘어가면 기존의 정보들이 담겨져 input란에 그대로 값이 적혀있고, localStorage에서 모든 정보들을 볼 수 있는 이슈가 생겼다.
 - 해서 
 ```js
