@@ -4,14 +4,33 @@
 ![image](https://user-images.githubusercontent.com/105590167/227927344-061581e0-4d57-48e1-8abf-a294a77690f8.png) <br/>
 ---
 ![image](https://user-images.githubusercontent.com/105590167/227927482-8345fd39-a629-49da-beed-4de882c930ad.png) <br/>
-코드를 보면 현재 유효성 검사, 에러메시지를 상태관리를 하고 있는데 이는 너무 복잡하고 코드의 추적이 어렵다고 판단했다. <br/>
+- 코드를 보면 현재 유효성 검사, 에러메시지를 상태관리를 하고 있는데 이는 너무 복잡하고 코드의 추적이 어렵다고 판단했다. <br/>
 ![image](https://user-images.githubusercontent.com/105590167/228931725-bea5a038-fc93-463e-9601-3db4212eb08b.png) <br/>
-- 해서 유효성 검사하는 로직을 수정했다. errors를 useState로 상태관리를 했다. <br/>
+- 해서 유효성 검사하는 로직을 수정했다. errors를 useState로(객체) 상태관리를 했고. 각 input의 error message를 key, value 형식으로 지정해놓았다. <br/>
 ![image](https://user-images.githubusercontent.com/105590167/228972521-1bf742fe-7310-4562-979f-492659a12965.png) <br/>
+- input의 값들을 다 입력하고 나면 errors의 길이를 확인하여 성공과 실패를 나누었다.
 ![image](https://user-images.githubusercontent.com/105590167/228973315-c00307c1-7e4b-4585-9946-f930fe395f05.png) <br/>
-또한 기존에는 label이 아닌 div를 사용해 소제목을 눌러도 아무 반응이 없었지만 현재는 소제목(이메일, 비밀번호, 이름 등...)을 누르면 input창이 focus가 되게 만들고 사용자가 input에 값을 입력하고 잘못해 새로고침을 눌렀을 때 값을 다시 입력해야하는 부분을 고려해 localStorage에 담아 기억할 수 있도록 했다.
+- 또한 기존에는 label이 아닌 div를 사용해 소제목을 눌러도 아무 반응이 없었지만 현재는 소제목(이메일, 비밀번호, 이름 등...)을 누르면 input창이 focus가 되게 만들었고
+- 사용자가 input에 값을 입력하고 잘못해 새로고침을 눌렀을 때 값을 다시 입력해야하는 부분을 고려해 localStorage에 담아 기억할 수 있도록 했다.
 ![image](https://user-images.githubusercontent.com/105590167/228973468-23db75d8-d005-404e-8577-7b03ae8453e1.png)
+- 하지만 이렇게 하니 회원가입을 한 이후에 다시 회원가입 페이지로 넘어가면 기존의 정보들이 담겨져 input란에 그대로 값이 적혀있고, localStorage에서 모든 정보들을 볼 수 있는 이슈가 생겼다.
+- 해서 
+```js
+const preventClose = e => {
+    e.preventDefault();
+    e.returnValue = '';
+  };
 
+  useEffect(() => {
+    (() => {
+      window.addEventListener('beforeunload', preventClose);
+    })();
 
--채운
+    return () => {
+      window.removeEventListener('beforeunload', preventClose);
+    };
+  }, []);
+``` 
+이 코드를 이용해 새로고침을 누를경우 사용자에게 한번 더 확인하는 로직을 만들었다.
+
 
