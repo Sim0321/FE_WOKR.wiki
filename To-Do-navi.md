@@ -83,11 +83,14 @@ const TodoNavi = ({ todayFormat, getAllTodo }) => {
     });
   };
 ```
-react-query를 이용해 부모 컴포넌트로부터 props로 값을 받아오고, 주간 달력을 만드는 과정에서 7개의 날짜들이 데이터에 포함이 되어있는지 없는지를 판단해야하는 상황이였다. 하지만 react-qeury가 비동기적으로 데이터를 가져오기 때문에 includes라는 key의 value가 undefined로 출력이 된다. 이 이슈를 해결하기 위해서 react-query의 isLoading옵션을 이용하기로 결정.
-하지만 이 또한 또 다른 이슈가 생겼는데..
+- react-query를 이용해 부모 컴포넌트로부터 데이터를 props로 값을 받아오고, 주간 달력을 만드는 과정에서 7개의 날짜들이 데이터에 포함이 되어있는지 없는지를 판단해야하는 상황이였다. 
+- 하지만 react-qeury가 비동기적으로 데이터를 가져오기 때문에 includes라는 key의 value가 undefined로 출력이 된다. 
+- 이 이슈를 해결하기 위해서 react-query의 isLoading옵션을 이용하기로 결정.
+### 해결영상
 ![WOKR-Chrome-2023-04-16-23-49-05](https://user-images.githubusercontent.com/105590167/232321162-0776b5eb-3812-40f9-82af-fa032759a942.gif)
 
-이렇게 데이터가 적을 경우엔 깜빡이는 것 같은 현상이 생긴다. ux적으로도 별로라고 판단해 다른 방법으로 이슈 해결
+### 또 다른 이슈
+- 이렇게 데이터가 적을 경우엔 깜빡이는 것 같은 현상이 생긴다. UX적으로 별로라고 판단해 다른 방법으로 이슈 해결
 ```js
 const { data: getAllTodo, isLoading } = useQuery(['ALLTODO'], GetAllTodo, {
     onSuccess: response => {},
@@ -110,7 +113,8 @@ const { data: getAllTodo, isLoading } = useQuery(['ALLTODO'], GetAllTodo, {
     };
   }, [isLoading]);
 ```
-그래서 setTimeout을 이용해 해결, 지금이야 데이터가 적으니 지정시간을 몇초로 걸어놔도 상관없지만 나중에 데이터가 많아지면 최소한의 로딩시간을 어떻게 구하는지 의문이 들어서 검색해 본 결과 유저 피드백과 개발자 도구의 네트워크 탭을 이용해 구한다고 한다. 또한 대략 몇초에 따라 스피너, 프로그레스바 등으로 보여준다고 한다.
+- setTimeout을 이용해 해결, 지금이야 데이터가 적으니 지정시간을 몇초로 걸어놔도 상관없지만 나중에 데이터가 많아지면 최소한의 로딩시간을 어떻게 구하는지 의문이 들어서 검색해 본 결과 유저 피드백과 개발자 도구의 네트워크 탭을 이용해 최소한의 로딩시간을 구한다고 한다.
+- 또한 시간에 따라 스피너, 프로그레스바 등으로 보여준다고 한다.
 
 [참고](https://eunjinii.tistory.com/44)
 
