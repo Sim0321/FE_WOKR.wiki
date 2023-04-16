@@ -1,1 +1,86 @@
 ![image](https://user-images.githubusercontent.com/105590167/232319847-4192743b-bc9f-4603-b60d-bd658e3d3fa7.png)
+```js
+const TodoNavi = ({ todayFormat, getAllTodo }) => {
+  const haveDay = getAllTodo?.map(todo => {
+    return todo.targetDate;
+  });
+
+  const today = new Date();
+
+  let date = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+  let makeWeek = date => {
+    let day = date.getDay();
+    let week = [];
+
+    for (let i = 0; i < 7; i++) {
+      let newDate = new Date(date.valueOf() + 86400000 * (i - day));
+      let dateValue;
+      if (i === 0) {
+        dateValue = '일';
+      } else if (i === 1) {
+        dateValue = '월';
+      } else if (i === 2) {
+        dateValue = '화';
+      } else if (i === 3) {
+        dateValue = '수';
+      } else if (i === 4) {
+        dateValue = '목';
+      } else if (i === 5) {
+        dateValue = '금';
+      } else if (i === 6) {
+        dateValue = '토';
+      }
+
+      let format = '';
+      if (newDate.getMonth() + 1 < 10 && newDate.getDate() < 10) {
+        format = `0${newDate.getMonth() + 1}월 0${newDate.getDate()}일`;
+      } else if (newDate.getMonth() + 1 < 10) {
+        format = `0${newDate.getMonth() + 1}월 ${newDate.getDate()}일`;
+      } else if (newDate.getDate() < 10) {
+        format = `${newDate.getMonth() + 1}월 0${newDate.getDate()}일`;
+      } else {
+        format = `${newDate.getMonth() + 1}월 ${newDate.getDate()}일`;
+      }
+
+      week.push({
+        dateValue,
+        month: `${newDate.getMonth() + 1}`,
+        date: `${newDate.getDate()}`,
+        year: `${newDate.getFullYear()}`,
+        format: format,
+        includes: haveDay?.includes(format),
+      });
+    }
+    return week;
+  };
+
+  let week = makeWeek(date);
+
+  const [state, setState] = useState({
+    date,
+    week,
+  });
+
+  const onPressArrowLeft = () => {
+    let newDate = new Date(state.date.valueOf() - 86400000 * (7 * 1));
+    let newWeek = makeWeek(newDate);
+    setState({
+      ...state,
+      date: newDate,
+      week: newWeek,
+    });
+    console.log('newWeek :', newWeek);
+  };
+
+  const onPressArrowRight = () => {
+    let newDate = new Date(state.date.valueOf() + 86400000 * (7 * 1));
+    let newWeek = makeWeek(newDate);
+    setState({
+      ...state,
+      date: newDate,
+      week: newWeek,
+    });
+  };
+```
+react-query를 이용해 부모 컴포넌트로부터 props로 값을 받아오고, 주간 달력을 만드는 과정에서 날짜들이 데이터에 포함이 되어있는지 없는지를 판단해야하는 상황이다.
