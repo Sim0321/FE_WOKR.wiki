@@ -8,8 +8,18 @@
 ![image](https://user-images.githubusercontent.com/105590167/228931725-bea5a038-fc93-463e-9601-3db4212eb08b.png) <br/>
 - 해서 유효성 검사하는 로직을 수정했다. errors를 useState로(객체) 상태관리를 했고. 각 input의 error message를 key, value 형식으로 지정해놓았다. <br/>
 ![image](https://user-images.githubusercontent.com/105590167/228972521-1bf742fe-7310-4562-979f-492659a12965.png) <br/>
-- input의 값들을 다 입력하고 나면 errors의 길이를 확인하여 성공과 실패를 나누었다.
-![image](https://user-images.githubusercontent.com/105590167/228973315-c00307c1-7e4b-4585-9946-f930fe395f05.png) <br/>
+- input의 값들을 다 입력하고 나면 errors의 길이를 확인하여 성공여부를 나누었다.
+```js
+const handleSubmit = e => {
+    e.preventDefault();
+    const errors = validate();
+    if (Object.keys(errors).length === 0) {
+      signUpMutate(userInfo);
+    } else {
+      setErrors(errors);
+    }
+  };
+```
 - 또한 기존에는 label이 아닌 div를 사용해 소제목을 눌러도 아무 반응이 없었지만 현재는 소제목(이메일, 비밀번호, 이름 등...)을 누르면 input창이 focus가 되게 만들었고
 - 사용자가 input에 값을 입력하고 잘못해 새로고침을 눌렀을 때 값을 다시 입력해야하는 부분을 고려해 localStorage에 담아 기억할 수 있도록 했다.
 ```js
