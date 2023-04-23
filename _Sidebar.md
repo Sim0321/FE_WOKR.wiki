@@ -24,6 +24,7 @@
 - [[To-Do navi]]
 - [[Tutorial]]
 - [[CloudFront]]
+- [[recoil로 react-query 데이터 관리]]
 
 ## 기능
 - [[주간달력]]
